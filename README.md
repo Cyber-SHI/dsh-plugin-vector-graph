@@ -9,7 +9,7 @@
 在 DSH 里执行：
 
 ```bash
-dsh plugin --profile desktop add github:cybeshi/dsh-plugin-vector-graph
+dsh plugin --profile desktop add github:Cyber-SHI/dsh-plugin-vector-graph
 ```
 
 （把 `desktop` 换成 `web` 即装到 Web profile。）
