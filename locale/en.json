@@ -1,0 +1,7 @@
+{
+  "meta": {
+    "title": "I Am Genius",
+    "description": "Compute cosine similarities between words or names in embedding vector space, rendered as a radial or complete graph with PNG export. Read-only; bring your own OpenAI-compatible embeddings API key.",
+    "detail": "docs/DETAIL.md"
+  }
+}

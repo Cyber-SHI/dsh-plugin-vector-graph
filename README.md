@@ -1,0 +1,36 @@
+# 我是天才（dsh-plugin-vector-graph）
+
+把几个词／名字做成向量，算出两两余弦相似度并画成论文插图风格的关系图：**星形图**（目标居中＋N 条辐条）或**完全图**（正 N 边形＋N(N−1)/2 条边与对角线），一键下载 PNG。纯只读计算、不设会话门槛、不碰任何记忆库或数据库。
+
+> 仅供娱乐：数值只反映语料里的字面与语境关联，不代表对任何人的评价。
+
+## 安装
+
+在 DSH 里执行：
+
+```bash
+dsh plugin --profile desktop add github:cybeshi/dsh-plugin-vector-graph
+```
+
+（把 `desktop` 换成 `web` 即装到 Web profile。）
+
+## 使用
+
+1. 侧边栏点「我是天才」打开面板；
+2. 点「⚙ 配置」，填 **Base URL**（任意 OpenAI 兼容 `/v1/embeddings` 服务，默认硅基流动）、**API Key**（存 DSH 凭据库，不回显）、点「获取模型」选模型、保存；
+   - 普通聊天模型 API（如 DeepSeek 官方）没有嵌入接口，不能用；
+   - 想注册硅基流动可用邀请链接：https://cloud.siliconflow.cn/i/iMAwn9JZ （注册送 16 元券）；
+3. 星形图默认中心「天才」（可改成任意词），下方逐项填名字，最多 10 项；完全图最多 8 项；
+4. 点「算一下」出图，点「下载 PNG」保存 1080×900 图片。
+
+也可在对话里调用 `vector_similarity` 工具：`{ words: [...], target?: "..." }`（给 target 时最多 10 项，否则 2–8 项）。
+
+## 文件与数据
+
+- `index.js`：Host 路由 `POST /vector-graph/api/{similarity,config,models}` ＋ agent 工具 `vector_similarity`；
+- `client.js`：Client 面板与 SVG 生成、PNG 导出；
+- `plugin-data/config.json`：只存 Base URL 与模型名（首次配置后出现，不进 git）；钥匙只存 DSH 凭据库，不落明文。
+
+## License
+
+MIT

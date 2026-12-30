@@ -1,0 +1,7 @@
+{
+  "meta": {
+    "title": "我是天才",
+    "description": "在向量空间里算你与「天才」（或任意几项）的余弦相似度，画成星形图或完全图，并可下载 PNG 图片。纯只读计算，API Key 由使用者自行配置。",
+    "detail": "docs/DETAIL.md"
+  }
+}

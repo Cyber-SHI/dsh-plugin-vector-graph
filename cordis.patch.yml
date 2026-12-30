@@ -1,0 +1,4 @@
+# 向量图：只读计算，不设 sessionId 门槛，所有窗口可用
+- insert:
+    - id: vector-graph
+      name: dsh-plugin-vector-graph
