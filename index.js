@@ -12,7 +12,7 @@ const MAX_ITEMS = 8
 const MAX_RADIAL_ITEMS = 10
 
 export const name = 'vector-graph'
-export const inject = ['webServer', 'tools']
+export const inject = ['webServer', 'tools', 'credentials']
 
 function readBody(req, max = 200000) {
   return new Promise((resolve, reject) => {
@@ -41,7 +41,9 @@ function normBase(raw) {
 }
 
 export function apply(ctx, config = {}) {
-  const creds = ctx.get ? ctx.get('credentials') : null
+  // 不缓存服务实例：新版 Cordis 的 ctx.get 在 provider 未就绪时返回 undefined，
+  // 每次操作现取一次，等 provider 起来后即可正常读写凭据。
+  const getCreds = () => (ctx.get ? ctx.get('credentials') : null)
 
   const readSettings = () => {
     try {
@@ -60,6 +62,7 @@ export function apply(ctx, config = {}) {
 
   const resolveKey = async (override = '') => {
     if (override && String(override).trim()) return { value: String(override).trim(), source: '本次输入' }
+    const creds = getCreds()
     if (creds) {
       for (const ref of [CRED_REF, 'SILICONFLOW_EMBED_API_KEY']) {
         try {
@@ -79,6 +82,7 @@ export function apply(ctx, config = {}) {
     const s = readSettings()
     let masked = ''
     let keySource = ''
+    const creds = getCreds()
     if (creds) {
       try {
         const info = await creds.describe(CRED_REF)
@@ -179,6 +183,7 @@ export function apply(ctx, config = {}) {
           }
           const key = String(body.apiKey || '').trim()
           if (key) {
+            const creds = getCreds()
             if (!creds) throw fail(500, '当前 profile 没有凭据服务，无法安全保存 API Key')
             await creds.set(CRED_REF, key)
           }
